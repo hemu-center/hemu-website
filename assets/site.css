@@ -282,3 +282,12 @@ main:focus{outline:none}
 .quotaMain b{font-family:"Montserrat",sans-serif;font-size:24px;margin:0 2px}
 .quotaNote{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .quotaFull{font-family:inherit;font-size:20px;margin:0 4px;color:#9A4A3A}
+
+/* 關於禾沐：諮商所環境（橫向滑動，手機一次看一張多一點，電腦一次三張多一點） */
+.spaceRow{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3.25);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.spaceItem{margin:0;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.spaceItem img{display:block;width:100%;aspect-ratio:3/4;height:auto;object-fit:cover}
+.spaceItem figcaption{padding:14px 18px 18px;font-size:15px;line-height:1.7;color:var(--muted)}
+.spaceItem figcaption b{display:block;color:var(--ink,inherit);font-size:17px;margin-bottom:2px}
+.spaceHint{text-align:center;font-size:14px;margin:6px 0 0}
+@media(max-width:640px){.spaceRow{grid-auto-columns:78%;gap:14px}}
