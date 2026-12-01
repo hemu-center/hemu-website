@@ -79,24 +79,38 @@
   <div class="wrap">
     <div class="head"><h2>諮商所環境</h2><p>我們希望這裡是一個能安心停留的地方：明亮、安靜，有柔軟的座位和一點花草。</p></div>
     <div class="spaceGroup">
-      <div class="spaceGroupHead"><h3>等候區</h3><span class="spaceArrows"><button type="button" class="spaceBtn" data-dir="-1" aria-label="上一張等候區照片">‹</button><button type="button" class="spaceBtn" data-dir="1" aria-label="下一張等候區照片">›</button></span></div>
+      <div class="spaceGroupHead"><h3>等候區</h3></div>
+      <div class="spaceSlider">
       <div class="spaceRow two">
         <figure class="spaceItem"><img src="assets/space/waiting.jpg" alt="禾沐等候區，牆上有禾沐的標誌，旁邊有椅子、沙發和放著乾燥花的書櫃" width="900" height="1200" loading="lazy"><figcaption><b>等候區</b>提早到的話，可以先在這裡坐一下、喘口氣。</figcaption></figure>
         <figure class="spaceItem"><img src="assets/space/writing.jpg" alt="等候區，一張淺綠色長桌和兩張木頭圓凳，桌上放著一盆花" width="900" height="1200" loading="lazy"><figcaption><b>等候區</b>也可以在長桌這裡坐坐，第一次來時在這裡填寫資料。</figcaption></figure>
       </div>
+      <button type="button" class="spaceBtn prev" data-dir="-1" aria-label="上一張等候區照片">‹</button><button type="button" class="spaceBtn next" data-dir="1" aria-label="下一張等候區照片">›</button>
+      </div>
     </div>
     <div class="spaceGroup">
-      <div class="spaceGroupHead"><h3>諮商室</h3><span class="spaceArrows"><button type="button" class="spaceBtn" data-dir="-1" aria-label="上一張諮商室照片">‹</button><button type="button" class="spaceBtn" data-dir="1" aria-label="下一張諮商室照片">›</button></span></div>
+      <div class="spaceGroupHead"><h3>諮商室</h3></div>
+      <div class="spaceSlider">
       <div class="spaceRow three">
         <figure class="spaceItem"><img src="assets/space/room-blue.jpg" alt="諮商室，兩張米色沙發和藍色抱枕，中間是放著花和時鐘的小桌" width="900" height="1200" loading="lazy"><figcaption><b>諮商室</b>柔軟的沙發和藍色抱枕，讓人可以放鬆地坐下來。</figcaption></figure>
         <figure class="spaceItem"><img src="assets/space/room-yellow.jpg" alt="諮商室，一張灰色單人椅和白色小圓桌，牆上掛著一幅畫" width="900" height="1200" loading="lazy"><figcaption><b>諮商室</b>明亮安靜的角落，慢慢說，不用急。</figcaption></figure>
         <figure class="spaceItem"><img src="assets/space/room-grey.jpg" alt="諮商室，兩張灰色沙發和白色圓桌，桌上有面紙、時鐘和花" width="900" height="1200" loading="lazy"><figcaption><b>諮商室</b>溫和的光線和舒服的座位，陪你整理心裡的事。</figcaption></figure>
+      </div>
+      <button type="button" class="spaceBtn prev" data-dir="-1" aria-label="上一張諮商室照片">‹</button><button type="button" class="spaceBtn next" data-dir="1" aria-label="下一張諮商室照片">›</button>
       </div>
     </div>
   </div>
 </section>
 <script>
 // 手機上每一區照片可以左右滑，也可以按箭頭換下一張。
+// 箭頭放在照片左右兩邊的中間：依照片實際高度算位置。
+const placeSpaceArrows = () => document.querySelectorAll("#space .spaceSlider").forEach(slider => {
+  const img = slider.querySelector(".spaceItem img");
+  if (img) slider.style.setProperty("--arrowTop", `${img.getBoundingClientRect().height / 2}px`);
+});
+window.addEventListener("load", placeSpaceArrows);
+window.addEventListener("resize", placeSpaceArrows);
+placeSpaceArrows();
 document.querySelectorAll("#space .spaceGroup").forEach(group => {
   const row = group.querySelector(".spaceRow");
   group.querySelectorAll(".spaceBtn").forEach(btn => btn.addEventListener("click", () => {
