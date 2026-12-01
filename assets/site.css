@@ -283,7 +283,7 @@ main:focus{outline:none}
 .quotaNote{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .quotaFull{font-family:inherit;font-size:20px;margin:0 4px;color:#9A4A3A}
 
-/* 關於禾沐：諮商所環境。每一區一排照片，可以左右滑或按照片兩側的箭頭；電腦一次兩張大照片，手機一次一張多一點。 */
+/* 關於禾沐：諮商所環境。每一區一排照片，可以左右滑或按照片兩側的箭頭；電腦一次兩張大照片，手機一次一張多一點；照片都是直的 3:4。 */
 .spaceGroup{margin-top:8px}
 .spaceGroup+.spaceGroup{margin-top:32px}
 .spaceGroupHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -292,8 +292,7 @@ main:focus{outline:none}
 .spaceRow{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 20px)/2);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
 .spaceRow::-webkit-scrollbar{display:none}
 .spaceItem{margin:0;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.spaceItem img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
-.spaceRow.two .spaceItem:first-child img{object-position:center 30%}
+.spaceItem img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 .spaceItem figcaption{padding:12px 16px 16px;font-size:15px;line-height:1.7;color:var(--muted)}
 .spaceItem figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
 .spaceBtn{position:absolute;top:var(--arrowTop,40%);transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.9);color:var(--olive);font-size:26px;line-height:1;cursor:pointer;padding:0 0 3px;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:opacity .2s}
@@ -302,8 +301,6 @@ main:focus{outline:none}
 .spaceBtn[disabled]{opacity:0;pointer-events:none}
 @media(max-width:640px){
   .spaceRow{grid-auto-columns:82%;gap:14px}
-  .spaceItem img{aspect-ratio:3/4}
-  .spaceRow.two .spaceItem:first-child img{object-position:center}
   .spaceBtn{width:40px;height:40px;font-size:24px}
   .spaceBtn.prev{left:6px}.spaceBtn.next{right:6px}
 }
