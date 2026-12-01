@@ -283,11 +283,25 @@ main:focus{outline:none}
 .quotaNote{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .quotaFull{font-family:inherit;font-size:20px;margin:0 4px;color:#9A4A3A}
 
-/* 關於禾沐：諮商所環境（橫向滑動，手機一次看一張多一點，電腦一次三張多一點） */
-.spaceRow{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3.25);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
-.spaceItem{margin:0;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.spaceItem img{display:block;width:100%;aspect-ratio:3/4;height:auto;object-fit:cover}
-.spaceItem figcaption{padding:14px 18px 18px;font-size:15px;line-height:1.7;color:var(--muted)}
-.spaceItem figcaption b{display:block;color:var(--ink,inherit);font-size:17px;margin-bottom:2px}
-.spaceHint{text-align:center;font-size:14px;margin:6px 0 0}
-@media(max-width:640px){.spaceRow{grid-auto-columns:78%;gap:14px}}
+/* 關於禾沐：諮商所環境。電腦：等候區 2 張、諮商室 3 張排成格子；手機：每一區橫向滑動，也可以按箭頭。 */
+.spaceGroup{margin-top:8px}
+.spaceGroup+.spaceGroup{margin-top:32px}
+.spaceGroupHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.spaceGroupHead h3{font-size:19px;margin:0}
+.spaceArrows{display:none;gap:8px}
+.spaceBtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--olive);font-size:22px;line-height:1;cursor:pointer;padding:0 0 3px}
+.spaceRow{display:grid;gap:20px}
+.spaceRow.two{grid-template-columns:repeat(2,1fr)}
+.spaceRow.three{grid-template-columns:repeat(3,1fr)}
+.spaceItem{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.spaceItem img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.spaceRow.two .spaceItem img{aspect-ratio:4/3;object-position:center 55%}
+.spaceItem figcaption{padding:12px 16px 16px;font-size:15px;line-height:1.7;color:var(--muted)}
+.spaceItem figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+@media(max-width:640px){
+  .spaceArrows{display:inline-flex}
+  .spaceRow.two,.spaceRow.three{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+  .spaceRow::-webkit-scrollbar{display:none}
+  .spaceItem{scroll-snap-align:start}
+  .spaceRow.two .spaceItem img{aspect-ratio:3/4;object-position:center}
+}
