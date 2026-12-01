@@ -102,22 +102,29 @@
   </div>
 </section>
 <script>
-// 手機上每一區照片可以左右滑，也可以按箭頭換下一張。
-// 箭頭放在照片左右兩邊的中間：依照片實際高度算位置。
-const placeSpaceArrows = () => document.querySelectorAll("#space .spaceSlider").forEach(slider => {
-  const img = slider.querySelector(".spaceItem img");
-  if (img) slider.style.setProperty("--arrowTop", `${img.getBoundingClientRect().height / 2}px`);
-});
-window.addEventListener("load", placeSpaceArrows);
-window.addEventListener("resize", placeSpaceArrows);
-placeSpaceArrows();
-document.querySelectorAll("#space .spaceGroup").forEach(group => {
-  const row = group.querySelector(".spaceRow");
-  group.querySelectorAll(".spaceBtn").forEach(btn => btn.addEventListener("click", () => {
+// 每一區照片可以左右滑，也可以按照片兩側的箭頭；滑到頭或尾時，那一邊的箭頭先藏起來。
+document.querySelectorAll("#space .spaceSlider").forEach(slider => {
+  const row = slider.querySelector(".spaceRow");
+  const prev = slider.querySelector(".spaceBtn.prev");
+  const next = slider.querySelector(".spaceBtn.next");
+  const update = () => {
+    const img = slider.querySelector(".spaceItem img");
+    if (img) slider.style.setProperty("--arrowTop", `${img.getBoundingClientRect().height / 2}px`);
+    const max = row.scrollWidth - row.clientWidth;
+    prev.disabled = row.scrollLeft <= 4;
+    next.disabled = row.scrollLeft >= max - 4;
+  };
+  const step = dir => {
     const item = row.querySelector(".spaceItem");
-    const step = item ? item.getBoundingClientRect().width + 14 : row.clientWidth;
-    row.scrollBy({ left: Number(btn.dataset.dir) * step, behavior: "smooth" });
-  }));
+    const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+    row.scrollBy({ left: dir * (item ? item.getBoundingClientRect().width + gap : row.clientWidth), behavior: "smooth" });
+  };
+  prev.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  row.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  window.addEventListener("load", update);
+  update();
 });
 </script>
 

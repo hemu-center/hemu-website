@@ -283,28 +283,27 @@ main:focus{outline:none}
 .quotaNote{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .quotaFull{font-family:inherit;font-size:20px;margin:0 4px;color:#9A4A3A}
 
-/* 關於禾沐：諮商所環境。電腦：等候區 2 張、諮商室 3 張排成格子；手機：每一區橫向滑動，也可以按箭頭。 */
+/* 關於禾沐：諮商所環境。每一區一排照片，可以左右滑或按照片兩側的箭頭；電腦一次兩張大照片，手機一次一張多一點。 */
 .spaceGroup{margin-top:8px}
 .spaceGroup+.spaceGroup{margin-top:32px}
 .spaceGroupHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .spaceGroupHead h3{font-size:19px;margin:0}
 .spaceSlider{position:relative}
-.spaceBtn{display:none;position:absolute;top:var(--arrowTop,35%);transform:translateY(-50%);z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.88);color:var(--olive);font-size:24px;line-height:1;cursor:pointer;padding:0 0 3px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.spaceBtn.prev{left:6px}
-.spaceBtn.next{right:6px}
-.spaceRow{display:grid;gap:20px}
-.spaceRow.two{grid-template-columns:repeat(2,1fr)}
-.spaceRow.three{grid-template-columns:repeat(3,1fr)}
-.spaceItem{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.spaceItem img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
-.spaceRow.two .spaceItem img{aspect-ratio:4/3;object-position:center 55%}
-.spaceRow.two .spaceItem:first-child img{object-position:center 28%}
+.spaceRow{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 20px)/2);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+.spaceRow::-webkit-scrollbar{display:none}
+.spaceItem{margin:0;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.spaceItem img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.spaceRow.two .spaceItem:first-child img{object-position:center 30%}
 .spaceItem figcaption{padding:12px 16px 16px;font-size:15px;line-height:1.7;color:var(--muted)}
 .spaceItem figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.spaceBtn{position:absolute;top:var(--arrowTop,40%);transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.9);color:var(--olive);font-size:26px;line-height:1;cursor:pointer;padding:0 0 3px;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:opacity .2s}
+.spaceBtn.prev{left:10px}
+.spaceBtn.next{right:10px}
+.spaceBtn[disabled]{opacity:0;pointer-events:none}
 @media(max-width:640px){
-  .spaceBtn{display:block}
-  .spaceRow.two,.spaceRow.three{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
-  .spaceRow::-webkit-scrollbar{display:none}
-  .spaceItem{scroll-snap-align:start}
-  .spaceRow.two .spaceItem img{aspect-ratio:3/4;object-position:center}
+  .spaceRow{grid-auto-columns:82%;gap:14px}
+  .spaceItem img{aspect-ratio:3/4}
+  .spaceRow.two .spaceItem:first-child img{object-position:center}
+  .spaceBtn{width:40px;height:40px;font-size:24px}
+  .spaceBtn.prev{left:6px}.spaceBtn.next{right:6px}
 }
