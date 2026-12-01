@@ -13,6 +13,9 @@ a{color:inherit}
 .wrap{width:min(1080px,90%);margin:auto}
 .muted{color:var(--muted)}
 .nb{white-space:nowrap}
+/* 避免最後一行只剩一兩個字：標題、條列、短句平均分行；段落讓最後一行不要太短。 */
+h1,h2,h3,h4,li,figcaption{text-wrap:balance}
+p{text-wrap:pretty}
 .btn{display:inline-block;border-radius:999px;padding:13px 24px;font-weight:700;text-decoration:none;background:var(--ink);color:#fff;border:1.5px solid var(--ink)}
 .btn.soft{background:transparent;color:var(--ink);border-color:var(--accent)}
 .btn:hover{opacity:.88}
@@ -284,6 +287,8 @@ main:focus{outline:none}
 .quotaFull{font-family:inherit;font-size:20px;margin:0 4px;color:#9A4A3A}
 
 /* 關於禾沐：諮商所環境。每一區一排照片，可以左右滑或按照片兩側的箭頭；電腦一次兩張大照片，手機一次一張多一點；照片都是直的 3:4。 */
+/* 說明文字在電腦上一行放完；手機在逗號處斷行，不會只剩一兩個字掉到下一行。 */
+.spaceHead{max-width:none}
 .spaceGroup{margin-top:8px}
 .spaceGroup+.spaceGroup{margin-top:32px}
 .spaceGroupHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
