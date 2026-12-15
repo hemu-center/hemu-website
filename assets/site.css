@@ -324,3 +324,9 @@ main:focus{outline:none}
 .viewerNav.prev{left:16px}
 .viewerNav.next{right:16px}
 @media(max-width:640px){.viewerNav{width:40px;height:40px;font-size:24px}.viewerNav.prev{left:8px}.viewerNav.next{right:8px}.spaceViewer img{max-height:76vh}}
+/* 頁尾營業時間：手機一行一段，電腦排在同一行 */
+footer .hours>span{display:block}
+footer .hours .sep{display:none}
+@media(min-width:700px){footer .hours>span{display:inline}footer .hours .sep{display:inline}}
+.keep{white-space:nowrap}
+footer a[href^="tel"]{white-space:nowrap}
